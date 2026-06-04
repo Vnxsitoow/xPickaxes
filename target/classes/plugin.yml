@@ -1,0 +1,61 @@
+name: xPickaxes
+version: '1.0.1'
+main: com.vnx.xpickaxes.XPickaxes
+api-version: '1.19'
+description: Custom pickaxes with area mining, GUI configuration, permissions and special effects.
+author: VnxDev
+website: https://modrinth.com/plugin/xpickaxes
+
+commands:
+  xpickaxe:
+    description: Main command for xPickaxes
+    aliases: [xpick, xp]
+    usage: /xpickaxe <give|list|reload|menu>
+    permission: xpickaxes.use
+
+permissions:
+  xpickaxes.use:
+    description: Allows using custom pickaxes
+    default: true
+  xpickaxes.give:
+    description: Allows giving custom pickaxes to players
+    default: op
+  xpickaxes.reload:
+    description: Allows reloading the plugin configuration
+    default: op
+  xpickaxes.admin:
+    description: Full admin access to xPickaxes
+    default: op
+    children:
+      xpickaxes.give: true
+      xpickaxes.reload: true
+  xpickaxes.pickaxe.novice:
+    description: Access to Novice pickaxe (3x3 mining)
+    default: true
+  xpickaxes.pickaxe.adept:
+    description: Access to Adept pickaxe (5x5 mining)
+    default: op
+  xpickaxes.pickaxe.master:
+    description: Access to Master pickaxe (7x7 mining)
+    default: op
+  xpickaxes.pickaxe.titan:
+    description: Access to Titan pickaxe (9x9 mining)
+    default: op
+  xpickaxes.menu:
+    description: Allows opening the pickaxe config GUI
+    default: op
+  xpickaxes.size.change:
+    description: Allows changing the area size in the GUI
+    default: op
+  xpickaxes.effect.autosmelting:
+    description: Auto-smelting effect
+    default: op
+  xpickaxes.effect.xray:
+    description: Ore highlight effect
+    default: op
+  xpickaxes.effect.veinminer:
+    description: Vein mining effect
+    default: op
+  xpickaxes.effect.fortune:
+    description: Fortune boost effect
+    default: op

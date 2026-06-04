@@ -1,0 +1,161 @@
+# =============================================
+#   xPickaxes Configuration
+#   by vnx | https://modrinth.com/plugin/xpickaxes
+# =============================================
+
+settings:
+  # Language for messages (future multi-language support)
+  language: "en"
+  # Play sound effects on area mine
+  sounds: true
+  # Show particle effects on area mine
+  particles: true
+  # Prevent area mining in protected regions (WorldGuard compatible)
+  respect-worldguard: true
+  # Metrics & statistics (anonymous)
+  metrics: true
+  # Debug mode (verbose logging)
+  debug: false
+
+# =============================================
+#   Pickaxe Definitions
+# =============================================
+pickaxes:
+
+  novice:
+    enabled: true
+    display-name: "&b✦ Novice Pickaxe"
+    lore:
+      - "&7Area Mining: &e3x3"
+      - "&7Durability: &aStandard"
+      - ""
+      - "&8▸ &7Use /xpickaxe menu to configure"
+    material: IRON_PICKAXE
+    area-size: 3
+    durability-multiplier: 1.0
+    enchantments:
+      EFFICIENCY: 2
+      UNBREAKING: 1
+    effects: []
+    permission: xpickaxes.pickaxe.novice
+    give-command-enabled: true
+    custom-model-data: 0
+
+  adept:
+    enabled: true
+    display-name: "&6✦ Adept Pickaxe"
+    lore:
+      - "&7Area Mining: &e5x5"
+      - "&7Durability: &aReinforced"
+      - ""
+      - "&8▸ &7Use /xpickaxe menu to configure"
+    material: GOLDEN_PICKAXE
+    area-size: 5
+    durability-multiplier: 1.5
+    enchantments:
+      EFFICIENCY: 3
+      UNBREAKING: 2
+      FORTUNE: 1
+    effects:
+      - FORTUNE
+    permission: xpickaxes.pickaxe.adept
+    give-command-enabled: true
+    custom-model-data: 0
+
+  master:
+    enabled: true
+    display-name: "&d✦ Master Pickaxe"
+    lore:
+      - "&7Area Mining: &e7x7"
+      - "&7Durability: &aHardened"
+      - "&7Effects: &dAuto-Smelting"
+      - ""
+      - "&8▸ &7Use /xpickaxe menu to configure"
+    material: DIAMOND_PICKAXE
+    area-size: 7
+    durability-multiplier: 2.0
+    enchantments:
+      EFFICIENCY: 4
+      UNBREAKING: 3
+      FORTUNE: 2
+    effects:
+      - FORTUNE
+      - AUTOSMELTING
+    permission: xpickaxes.pickaxe.master
+    give-command-enabled: true
+    custom-model-data: 0
+
+  titan:
+    enabled: true
+    display-name: "&c✦ Titan Pickaxe"
+    lore:
+      - "&7Area Mining: &e9x9"
+      - "&7Durability: &aUnbreakable"
+      - "&7Effects: &cAll Effects"
+      - ""
+      - "&8▸ &7Use /xpickaxe menu to configure"
+    material: NETHERITE_PICKAXE
+    area-size: 9
+    durability-multiplier: 3.0
+    enchantments:
+      EFFICIENCY: 5
+      UNBREAKING: 3
+      FORTUNE: 3
+      MENDING: 1
+    effects:
+      - FORTUNE
+      - AUTOSMELTING
+      - VEINMINER
+    permission: xpickaxes.pickaxe.titan
+    give-command-enabled: true
+    custom-model-data: 0
+
+# =============================================
+#   Block Blacklist (blocks that cannot be area-mined)
+# =============================================
+blacklisted-blocks:
+  - BEDROCK
+  - END_PORTAL_FRAME
+  - BARRIER
+  - COMMAND_BLOCK
+  - CHAIN_COMMAND_BLOCK
+  - REPEATING_COMMAND_BLOCK
+  - STRUCTURE_BLOCK
+  - JIGSAW
+
+# =============================================
+#   Auto-Smelt Recipes (input → output)
+# =============================================
+smelt-map:
+  IRON_ORE: IRON_INGOT
+  DEEPSLATE_IRON_ORE: IRON_INGOT
+  GOLD_ORE: GOLD_INGOT
+  DEEPSLATE_GOLD_ORE: GOLD_INGOT
+  COPPER_ORE: COPPER_INGOT
+  DEEPSLATE_COPPER_ORE: COPPER_INGOT
+  ANCIENT_DEBRIS: NETHERITE_SCRAP
+  NETHER_GOLD_ORE: GOLD_NUGGET
+  SAND: GLASS
+  COBBLESTONE: STONE
+  NETHERRACK: NETHER_BRICK
+
+# =============================================
+#   Messages
+# =============================================
+messages:
+  prefix: "&8[&bxPickaxes&8] "
+  no-permission: "&cYou don't have permission to do that."
+  player-only: "&cThis command can only be used by players."
+  pickaxe-given: "&aYou received &e{name}&a!"
+  pickaxe-given-other: "&aSuccessfully gave &e{name} &ato &b{player}&a!"
+  invalid-pickaxe: "&cUnknown pickaxe type: &e{type}&c. Use /xpickaxe list."
+  player-not-found: "&cPlayer &e{player} &cnot found."
+  plugin-reloaded: "&aPlugin configuration reloaded successfully."
+  area-mining-enabled: "&aArea mining &2enabled&a!"
+  area-mining-disabled: "&cArea mining &4disabled&c!"
+  effect-toggled-on: "&aEffect &e{effect} &2enabled&a!"
+  effect-toggled-off: "&cEffect &e{effect} &4disabled&c!"
+  inventory-full: "&cYour inventory is full! Items dropped on the ground."
+  menu-disabled: "&cYou have disabled your GUI access. Ask an admin to restore it."
+  menu-no-permission: "&cYou don't have permission to open the pickaxe menu."
+  size-no-permission: "&cYou don't have permission to change the area size."
